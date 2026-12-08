@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T18:45:00Z",
+  "title": "Design System: SurBench Riyaaz Studio",
+  "extensions": {
+    "colorMeta": {
+      "accent-brass": {
+        "role": "primary",
+        "displayName": "Burnished Brass",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "oklch(22% 0.06 55)",
+          "oklch(32% 0.09 55)",
+          "oklch(42% 0.12 55)",
+          "oklch(52% 0.14 55)",
+          "oklch(62% 0.15 58)",
+          "oklch(74% 0.12 62)",
+          "oklch(86% 0.07 70)",
+          "oklch(95% 0.03 78)"
+        ]
+      },
+      "accent-brass-hover": {
+        "role": "primary",
+        "displayName": "Deep Brass Hover",
+        "canonical": "#92400e",
+        "tonalRamp": [
+          "oklch(20% 0.05 53)",
+          "oklch(29% 0.08 53)",
+          "oklch(38% 0.10 53)",
+          "oklch(45% 0.12 53)",
+          "oklch(56% 0.13 55)",
+          "oklch(68% 0.10 60)",
+          "oklch(82% 0.06 68)",
+          "oklch(94% 0.02 76)"
+        ]
+      },
+      "accent-amber": {
+        "role": "primary",
+        "displayName": "Amber Signal",
+        "canonical": "#d97706",
+        "tonalRamp": [
+          "oklch(23% 0.06 62)",
+          "oklch(34% 0.10 62)",
+          "oklch(46% 0.13 62)",
+          "oklch(58% 0.15 62)",
+          "oklch(67% 0.16 64)",
+          "oklch(78% 0.13 68)",
+          "oklch(88% 0.08 75)",
+          "oklch(96% 0.03 82)"
+        ]
+      },
+      "accent-amber-soft": {
+        "role": "primary",
+        "displayName": "Soft Amber Wash",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "oklch(25% 0.04 82)",
+          "oklch(36% 0.06 82)",
+          "oklch(48% 0.08 82)",
+          "oklch(60% 0.09 82)",
+          "oklch(72% 0.09 84)",
+          "oklch(83% 0.08 86)",
+          "oklch(92% 0.07 88)",
+          "oklch(97% 0.05 90)"
+        ]
+      },
+      "signal-sam": {
+        "role": "secondary",
+        "displayName": "Vermilion Sam Signal",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "oklch(22% 0.08 26)",
+          "oklch(32% 0.12 26)",
+          "oklch(42% 0.16 26)",
+          "oklch(50% 0.18 26)",
+          "oklch(60% 0.16 26)",
+          "oklch(72% 0.12 25)",
+          "oklch(84% 0.07 24)",
+          "oklch(94% 0.03 22)"
+        ]
+      },
+      "signal-sam-soft": {
+        "role": "secondary",
+        "displayName": "Soft Vermilion Wash",
+        "canonical": "#fee2e2",
+        "tonalRamp": [
+          "oklch(24% 0.05 22)",
+          "oklch(35% 0.07 22)",
+          "oklch(47% 0.09 22)",
+          "oklch(59% 0.10 22)",
+          "oklch(71% 0.09 21)",
+          "oklch(82% 0.07 20)",
+          "oklch(91% 0.05 20)",
+          "oklch(96% 0.03 20)"
+        ]
+      },
+      "signal-pitch": {
+        "role": "secondary",
+        "displayName": "Sage Pitch Lock",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "oklch(22% 0.06 148)",
+          "oklch(32% 0.09 148)",
+          "oklch(42% 0.12 148)",
+          "oklch(52% 0.14 148)",
+          "oklch(62% 0.13 148)",
+          "oklch(74% 0.10 148)",
+          "oklch(86% 0.06 148)",
+          "oklch(95% 0.03 148)"
+        ]
+      },
+      "signal-pitch-soft": {
+        "role": "secondary",
+        "displayName": "Soft Sage Wash",
+        "canonical": "#dcfce7",
+        "tonalRamp": [
+          "oklch(24% 0.04 148)",
+          "oklch(36% 0.06 148)",
+          "oklch(48% 0.07 148)",
+          "oklch(60% 0.08 148)",
+          "oklch(72% 0.07 148)",
+          "oklch(83% 0.06 148)",
+          "oklch(92% 0.05 148)",
+          "oklch(96% 0.03 148)"
+        ]
+      },
+      "rail-bg": {
+        "role": "neutral",
+        "displayName": "Oiled Teak Dock",
+        "canonical": "#1c1510",
+        "tonalRamp": [
+          "oklch(16% 0.015 55)",
+          "oklch(20% 0.018 55)",
+          "oklch(28% 0.020 55)",
+          "oklch(38% 0.020 55)",
+          "oklch(50% 0.018 55)",
+          "oklch(65% 0.014 58)",
+          "oklch(82% 0.009 62)",
+          "oklch(94% 0.005 65)"
+        ]
+      },
+      "rail-surface": {
+        "role": "neutral",
+        "displayName": "Espresso Tile",
+        "canonical": "#241b15",
+        "tonalRamp": [
+          "oklch(17% 0.016 55)",
+          "oklch(23% 0.019 55)",
+          "oklch(32% 0.020 55)",
+          "oklch(42% 0.020 55)",
+          "oklch(54% 0.018 55)",
+          "oklch(68% 0.014 58)",
+          "oklch(83% 0.009 62)",
+          "oklch(94% 0.005 65)"
+        ]
+      },
+      "rail-surface-hover": {
+        "role": "neutral",
+        "displayName": "Espresso Tile Hover",
+        "canonical": "#2d221a",
+        "tonalRamp": [
+          "oklch(18% 0.017 55)",
+          "oklch(26% 0.020 55)",
+          "oklch(35% 0.021 55)",
+          "oklch(45% 0.020 55)",
+          "oklch(57% 0.018 55)",
+          "oklch(70% 0.014 58)",
+          "oklch(84% 0.009 62)",
+          "oklch(95% 0.005 65)"
+        ]
+      },
+      "rail-surface-active": {
+        "role": "neutral",
+        "displayName": "Warm Teak Active",
+        "canonical": "#34271d",
+        "tonalRamp": [
+          "oklch(19% 0.018 55)",
+          "oklch(28% 0.022 55)",
+          "oklch(37% 0.023 55)",
+          "oklch(47% 0.021 55)",
+          "oklch(59% 0.018 55)",
+          "oklch(72% 0.014 58)",
+          "oklch(85% 0.009 62)",
+          "oklch(95% 0.005 65)"
+        ]
+      },
+      "rail-border": {
+        "role": "neutral",
+        "displayName": "Teak Seam Border",
+        "canonical": "#3a2c22",
+        "tonalRamp": [
+          "oklch(20% 0.018 55)",
+          "oklch(30% 0.022 55)",
+          "oklch(40% 0.022 55)",
+          "oklch(50% 0.020 55)",
+          "oklch(62% 0.017 58)",
+          "oklch(75% 0.013 60)",
+          "oklch(86% 0.008 62)",
+          "oklch(95% 0.004 65)"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Warm Ivory Ink",
+        "canonical": "#f5efe6",
+        "tonalRamp": [
+          "oklch(20% 0.008 72)",
+          "oklch(31% 0.010 72)",
+          "oklch(44% 0.012 72)",
+          "oklch(57% 0.012 72)",
+          "oklch(70% 0.012 72)",
+          "oklch(82% 0.012 72)",
+          "oklch(91% 0.012 72)",
+          "oklch(96% 0.010 74)"
+        ]
+      },
+      "rail-secondary": {
+        "role": "neutral",
+        "displayName": "Muted Sand Ink",
+        "canonical": "#cbbba8",
+        "tonalRamp": [
+          "oklch(21% 0.010 68)",
+          "oklch(32% 0.013 68)",
+          "oklch(44% 0.016 68)",
+          "oklch(56% 0.018 68)",
+          "oklch(68% 0.020 68)",
+          "oklch(79% 0.020 68)",
+          "oklch(89% 0.014 70)",
+          "oklch(95% 0.008 72)"
+        ]
+      },
+      "surface-ground": {
+        "role": "neutral",
+        "displayName": "Unbleached Parchment",
+        "canonical": "#f7f3eb",
+        "tonalRamp": [
+          "oklch(20% 0.008 82)",
+          "oklch(32% 0.010 82)",
+          "oklch(45% 0.012 82)",
+          "oklch(58% 0.013 82)",
+          "oklch(71% 0.013 82)",
+          "oklch(83% 0.013 82)",
+          "oklch(92% 0.012 82)",
+          "oklch(96% 0.011 82)"
+        ]
+      },
+      "surface-panel": {
+        "role": "neutral",
+        "displayName": "Chalk Ledger Card",
+        "canonical": "#fdfbf7",
+        "tonalRamp": [
+          "oklch(21% 0.006 82)",
+          "oklch(33% 0.008 82)",
+          "oklch(46% 0.009 82)",
+          "oklch(59% 0.010 82)",
+          "oklch(72% 0.010 82)",
+          "oklch(84% 0.009 82)",
+          "oklch(93% 0.008 82)",
+          "oklch(99% 0.006 82)"
+        ]
+      },
+      "surface-stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone Surface",
+        "canonical": "#ede6d8",
+        "tonalRamp": [
+          "oklch(20% 0.010 78)",
+          "oklch(31% 0.012 78)",
+          "oklch(43% 0.015 78)",
+          "oklch(56% 0.017 78)",
+          "oklch(69% 0.018 78)",
+          "oklch(81% 0.018 78)",
+          "oklch(90% 0.016 78)",
+          "oklch(95% 0.010 80)"
+        ]
+      },
+      "surface-stone-hover": {
+        "role": "neutral",
+        "displayName": "Warm Stone Hover",
+        "canonical": "#e4dbc8",
+        "tonalRamp": [
+          "oklch(20% 0.011 76)",
+          "oklch(31% 0.014 76)",
+          "oklch(43% 0.017 76)",
+          "oklch(56% 0.019 76)",
+          "oklch(69% 0.020 76)",
+          "oklch(80% 0.020 76)",
+          "oklch(89% 0.018 76)",
+          "oklch(95% 0.010 78)"
+        ]
+      },
+      "border-hairline": {
+        "role": "neutral",
+        "displayName": "Parchment Hairline Rule",
+        "canonical": "#d8cebe",
+        "tonalRamp": [
+          "oklch(20% 0.010 75)",
+          "oklch(31% 0.013 75)",
+          "oklch(43% 0.016 75)",
+          "oklch(56% 0.018 75)",
+          "oklch(69% 0.019 75)",
+          "oklch(80% 0.019 75)",
+          "oklch(87% 0.017 75)",
+          "oklch(95% 0.009 76)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Aged Ledger Border",
+        "canonical": "#b6a792",
+        "tonalRamp": [
+          "oklch(20% 0.012 70)",
+          "oklch(31% 0.016 70)",
+          "oklch(43% 0.019 70)",
+          "oklch(56% 0.022 70)",
+          "oklch(68% 0.024 70)",
+          "oklch(75% 0.023 70)",
+          "oklch(87% 0.015 72)",
+          "oklch(95% 0.008 74)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Lampblack Charcoal",
+        "canonical": "#1f1915",
+        "tonalRamp": [
+          "oklch(18% 0.014 55)",
+          "oklch(26% 0.016 55)",
+          "oklch(36% 0.016 55)",
+          "oklch(48% 0.015 55)",
+          "oklch(60% 0.013 58)",
+          "oklch(73% 0.010 60)",
+          "oklch(86% 0.007 62)",
+          "oklch(95% 0.004 65)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Walnut Ink",
+        "canonical": "#4e4237",
+        "tonalRamp": [
+          "oklch(20% 0.014 60)",
+          "oklch(30% 0.018 60)",
+          "oklch(38% 0.021 60)",
+          "oklch(49% 0.020 60)",
+          "oklch(61% 0.017 62)",
+          "oklch(74% 0.013 64)",
+          "oklch(86% 0.008 66)",
+          "oklch(95% 0.004 68)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Umber Muted Ink",
+        "canonical": "#695b4d",
+        "tonalRamp": [
+          "oklch(21% 0.014 62)",
+          "oklch(31% 0.018 62)",
+          "oklch(41% 0.021 62)",
+          "oklch(48% 0.022 62)",
+          "oklch(60% 0.019 64)",
+          "oklch(73% 0.014 66)",
+          "oklch(86% 0.009 68)",
+          "oklch(95% 0.005 70)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(20% 0 0)",
+          "oklch(32% 0 0)",
+          "oklch(44% 0 0)",
+          "oklch(56% 0 0)",
+          "oklch(68% 0 0)",
+          "oklch(80% 0 0)",
+          "oklch(92% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Swara",
+        "purpose": "Large live-detected swara readout in the Shruti Pitch Meter."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Studio wordmark and prominent BPM numeric display."
+      },
+      "title": {
+        "displayName": "Panel Title",
+        "purpose": "Section panel headings and active session name in the master transport card."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default document copy, select menus, and control labels."
+      },
+      "label": {
+        "displayName": "Control & Meta Label",
+        "purpose": "Navigation tabs, instrument subtitles, form labels, and matra index counters."
+      },
+      "mono": {
+        "displayName": "Tabular Mono Instrumentation",
+        "purpose": "Live Hz, cents deviation, BPM, cycle counters, volume %, and stereo pan readouts."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "vu-fill",
+        "value": "70ms linear",
+        "purpose": "Responsive width updates on live microphone and accompaniment VU meters."
+      },
+      {
+        "name": "pitch-needle",
+        "value": "90ms linear",
+        "purpose": "Smooth horizontal translation of the calibrated 1px/3px pitch needle."
+      },
+      {
+        "name": "matra-step",
+        "value": "120ms ease",
+        "purpose": "Crisp active beat and needle-lock color transitions."
+      },
+      {
+        "name": "control-standard",
+        "value": "150ms ease",
+        "purpose": "Hover and active state transitions for transport, nav tabs, channel cards, and range thumbs."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Global override under @media (prefers-reduced-motion: reduce)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1120px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Transport Button",
+      "kind": "button",
+      "refersTo": "button-transport",
+      "description": "Master Start/Stop transport action in the oiled-teak dock, flipping from burnished brass to vermilion while playing.",
+      "html": "<div style=\"display:flex;gap:10px;align-items:center;\"><button type=\"button\" class=\"ds-btn-transport\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg><span>Start</span></button><button type=\"button\" class=\"ds-btn-transport ds-btn-transport--playing\" aria-pressed=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"5\" y=\"5\" rx=\"2\"/></svg><span>Stop</span></button></div>",
+      "css": ".ds-btn-transport { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm, 6px); border: 1px solid transparent; font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); font-weight: 600; font-size: 0.88rem; background: var(--accent-brass, #b45309); color: #ffffff; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-transport:hover { background: var(--accent-brass-hover, #92400e); } .ds-btn-transport:focus-visible { outline: 2px solid var(--accent-amber, #d97706); outline-offset: 2px; } .ds-btn-transport--playing { background: var(--signal-sam, #b91c1c); } .ds-btn-transport--playing:hover { background: #991b1b; }"
+    },
+    {
+      "name": "Record Session Button",
+      "kind": "button",
+      "refersTo": "button-record",
+      "description": "Topbar session recording trigger framed by a 1px vermilion border that fills solid when recording is active.",
+      "html": "<div style=\"display:flex;gap:10px;align-items:center;\"><button type=\"button\" class=\"ds-btn-record\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg><span>Record Session</span></button><button type=\"button\" class=\"ds-btn-record ds-btn-record--recording\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"5\" y=\"5\" rx=\"2\"/></svg><span>Stop Recording</span></button></div>",
+      "css": ".ds-btn-record { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--signal-sam, #b91c1c); background: var(--surface-panel, #fdfbf7); color: var(--signal-sam, #b91c1c); font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-record:hover { background: var(--signal-sam-soft, #fee2e2); } .ds-btn-record:focus-visible { outline: 2px solid var(--accent-amber, #d97706); outline-offset: 2px; } .ds-btn-record--recording { background: var(--signal-sam, #b91c1c); color: #ffffff; } .ds-btn-record--recording:hover { background: #991b1b; }"
+    },
+    {
+      "name": "Studio Navigation Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Primary workspace tab strip rendered above the topbar hairline divider.",
+      "html": "<nav class=\"ds-nav-tabs\" aria-label=\"Studio views\"><button type=\"button\" class=\"ds-nav-tab ds-nav-tab--active\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"4\" x2=\"4\" y1=\"21\" y2=\"14\"/><line x1=\"4\" x2=\"4\" y1=\"10\" y2=\"3\"/><line x1=\"12\" x2=\"12\" y1=\"21\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"3\"/><line x1=\"20\" x2=\"20\" y1=\"21\" y2=\"16\"/><line x1=\"20\" x2=\"20\" y1=\"12\" y2=\"3\"/><line x1=\"2\" x2=\"6\" y1=\"14\" y2=\"14\"/><line x1=\"10\" x2=\"14\" y1=\"8\" y2=\"8\"/><line x1=\"18\" x2=\"22\" y1=\"16\" y2=\"16\"/></svg><span>Session</span></button><button type=\"button\" class=\"ds-nav-tab\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/></svg><span>Harmonium &amp; Swarmandal</span></button><button type=\"button\" class=\"ds-nav-tab\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/></svg><span>FX &amp; Recorder</span></button></nav>",
+      "css": ".ds-nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--border-hairline, #d8cebe); } .ds-nav-tab { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-hairline, #d8cebe); background: var(--surface-stone, #ede6d8); color: var(--ink-secondary, #4e4237); font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-nav-tab:hover { background: var(--surface-stone-hover, #e4dbc8); color: var(--ink-primary, #1f1915); } .ds-nav-tab:focus-visible { outline: 2px solid var(--accent-amber, #d97706); outline-offset: 2px; } .ds-nav-tab--active, .ds-nav-tab--active:hover { background: var(--ink-primary, #1f1915); border-color: var(--ink-primary, #1f1915); color: var(--surface-ground, #f7f3eb); }"
+    },
+    {
+      "name": "Instrument Channel Tile",
+      "kind": "card",
+      "refersTo": "channel-item",
+      "description": "Oiled-teak mixer strip with square status indicator, mute/pan icon buttons, and amber gain slider.",
+      "html": "<div class=\"ds-rail-wrap\"><div class=\"ds-channel-item ds-channel-item--enabled\"><div class=\"ds-channel-top\"><button type=\"button\" class=\"ds-channel-toggle\" aria-pressed=\"true\"><span class=\"ds-channel-indicator\"></span><span><span class=\"ds-channel-name\">Tanpura 1</span><span class=\"ds-channel-sub\">Pa–Sa–Sa–Sa · Str 2</span></span></button><div class=\"ds-channel-actions\"><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Mute Tanpura 1\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg></button><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Balance pan\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/></svg></button></div></div><div class=\"ds-channel-sliders\"><input class=\"ds-rail-range\" type=\"range\" min=\"0\" max=\"100\" value=\"78\" aria-label=\"Tanpura 1 volume\" /><span class=\"ds-mono-pct\">78%</span></div></div></div>",
+      "css": ".ds-rail-wrap { background: var(--rail-bg, #1c1510); padding: 10px; border-radius: var(--radius-md, 8px); max-width: 280px; } .ds-channel-item { background: var(--rail-surface, #241b15); border: 1px solid var(--rail-border, #3a2c22); border-radius: var(--radius-md, 8px); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); transition: border-color 150ms ease, background-color 150ms ease; } .ds-channel-item--enabled { border-color: #7c4a1e; background: var(--rail-surface-active, #34271d); } .ds-channel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ds-channel-toggle { display: flex; align-items: center; gap: 8px; background: transparent; border: none; padding: 0; text-align: left; flex: 1; cursor: pointer; } .ds-channel-indicator { width: 10px; height: 10px; border-radius: 2px; background: #4e3d30; flex-shrink: 0; } .ds-channel-item--enabled .ds-channel-indicator { background: var(--accent-amber, #d97706); } .ds-channel-name { font-weight: 600; font-size: 0.9rem; color: var(--rail-text, #f5efe6); display: block; } .ds-channel-sub { font-size: 0.76rem; color: var(--rail-secondary, #cbbba8); display: block; } .ds-channel-actions { display: flex; align-items: center; gap: 4px; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--rail-border, #3a2c22); background: transparent; color: var(--rail-secondary, #cbbba8); cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-icon-btn:hover { background: var(--rail-surface-hover, #2d221a); color: var(--rail-text, #f5efe6); } .ds-icon-btn:focus-visible, .ds-channel-toggle:focus-visible { outline: 2px solid var(--accent-amber, #d97706); outline-offset: 2px; } .ds-channel-sliders { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 8px; } .ds-rail-range { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 22px; cursor: pointer; } .ds-rail-range::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: #3d2f24; } .ds-rail-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--accent-amber, #d97706); border: 2px solid var(--rail-bg, #1c1510); margin-top: -5px; transition: transform 150ms ease; } .ds-rail-range:hover::-webkit-slider-thumb { transform: scale(1.1); } .ds-mono-pct { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.76rem; color: var(--rail-text, #f5efe6); text-align: right; }"
+    },
+    {
+      "name": "Taal & Shruti Calibration Strip",
+      "kind": "custom",
+      "refersTo": "panel-card",
+      "description": "Signature dual-panel strip pairing vibhag matra cells with a 1px hairline calibrated pitch needle.",
+      "html": "<div class=\"ds-calibration-strip\"><div class=\"ds-panel\"><div class=\"ds-vibhag-grid\"><div class=\"ds-matra-cell ds-matra-cell--active ds-matra-cell--sam\"><span class=\"ds-matra-bol\">Dha</span><span class=\"ds-matra-num\">1 · Sam</span></div><div class=\"ds-matra-cell\"><span class=\"ds-matra-bol\">Dhin</span><span class=\"ds-matra-num\">2</span></div><div class=\"ds-matra-cell ds-matra-cell--vibhag\"><span class=\"ds-matra-bol\">Na</span><span class=\"ds-matra-num\">5 · T2</span></div><div class=\"ds-matra-cell ds-matra-cell--active\"><span class=\"ds-matra-bol\">Tin</span><span class=\"ds-matra-num\">9 · Khali</span></div></div></div><div class=\"ds-panel\"><div class=\"ds-pitch-readout\"><span class=\"ds-pitch-swara\">Sa</span><span class=\"ds-pitch-hz\">261.6 Hz · +2c</span></div><div class=\"ds-pitch-scale\"><div class=\"ds-pitch-ticks\"><span class=\"ds-pitch-tick ds-pitch-tick--major\"></span><span class=\"ds-pitch-tick\"></span><span class=\"ds-pitch-tick ds-pitch-tick--major\"></span><span class=\"ds-pitch-tick\"></span><span class=\"ds-pitch-tick ds-pitch-tick--major\"></span></div><span>-50c</span><span>0c</span><span>+50c</span><div class=\"ds-pitch-needle\"></div></div></div></div>",
+      "css": ".ds-calibration-strip { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); } .ds-panel { background: var(--surface-panel, #fdfbf7); border: 1px solid var(--border-hairline, #d8cebe); border-radius: var(--radius-md, 8px); padding: 14px 16px; color: var(--ink-primary, #1f1915); } .ds-vibhag-grid { display: grid; grid-template-columns: repeat(4, minmax(60px, 1fr)); gap: 6px; } .ds-matra-cell { border: 1px solid var(--border-hairline, #d8cebe); border-radius: var(--radius-sm, 6px); padding: 8px 6px; text-align: center; background: var(--surface-ground, #f7f3eb); transition: background-color 120ms ease, border-color 120ms ease; } .ds-matra-cell--vibhag { border-color: var(--border-strong, #b6a792); background: var(--surface-stone, #ede6d8); } .ds-matra-cell--active { background: var(--accent-brass, #b45309); border-color: var(--accent-brass, #b45309); color: #ffffff; } .ds-matra-cell--active.ds-matra-cell--sam { background: var(--signal-sam, #b91c1c); border-color: var(--signal-sam, #b91c1c); color: #ffffff; } .ds-matra-bol { display: block; font-weight: 700; font-size: 0.92rem; } .ds-matra-num { display: block; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.72rem; opacity: 0.85; } .ds-pitch-readout { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; } .ds-pitch-swara { font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--signal-pitch, #15803d); } .ds-pitch-hz { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-variant-numeric: tabular-nums; font-size: 0.84rem; font-weight: 600; color: var(--signal-pitch, #15803d); } .ds-pitch-scale { position: relative; height: 34px; border-top: 1px solid var(--ink-primary, #1f1915); border-bottom: 1px solid var(--border-hairline, #d8cebe); background: var(--surface-ground, #f7f3eb); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 10px 4px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 0.72rem; color: var(--ink-muted, #695b4d); } .ds-pitch-ticks { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none; } .ds-pitch-tick { width: 1px; height: 5px; background: var(--border-strong, #b6a792); } .ds-pitch-tick--major { height: 9px; background: var(--ink-secondary, #4e4237); } .ds-pitch-needle { position: absolute; left: 52%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--signal-pitch, #15803d); }"
+    },
+    {
+      "name": "Pitch Tile & Ledger Input",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "In-place pitch selector tiles paired with 1px strong-bordered parchment text input.",
+      "html": "<div class=\"ds-ledger-controls\"><div class=\"ds-tile-row\"><button type=\"button\" class=\"ds-tile-btn ds-tile-btn--selected\" aria-pressed=\"true\">C<span class=\"ds-tile-sub\">Safed 1</span></button><button type=\"button\" class=\"ds-tile-btn\">C#<span class=\"ds-tile-sub\">Kali 1</span></button><button type=\"button\" class=\"ds-tile-btn\">D<span class=\"ds-tile-sub\">Safed 2</span></button></div><input type=\"text\" class=\"ds-field-input\" value=\"Morning Yaman · Teental\" aria-label=\"Session name\" /></div>",
+      "css": ".ds-ledger-controls { display: flex; flex-direction: column; gap: 10px; max-width: 320px; font-family: var(--font-sans, 'Source Sans 3', system-ui, sans-serif); } .ds-tile-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .ds-tile-btn { border: 1px solid var(--border-hairline, #d8cebe); background: var(--surface-ground, #f7f3eb); color: var(--ink-primary, #1f1915); border-radius: var(--radius-sm, 6px); padding: 8px 6px; font-weight: 600; font-size: 0.88rem; text-align: center; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; } .ds-tile-btn:hover { background: var(--surface-stone, #ede6d8); border-color: var(--border-strong, #b6a792); } .ds-tile-btn:focus-visible, .ds-field-input:focus-visible { outline: 2px solid var(--accent-amber, #d97706); outline-offset: 2px; } .ds-tile-btn--selected, .ds-tile-btn--selected:hover { background: var(--ink-primary, #1f1915); border-color: var(--ink-primary, #1f1915); color: var(--surface-ground, #f7f3eb); } .ds-tile-sub { display: block; font-size: 0.7rem; font-weight: 400; opacity: 0.78; } .ds-field-input { width: 100%; padding: 8px 10px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-strong, #b6a792); background: var(--surface-ground, #f7f3eb); color: var(--ink-primary, #1f1915); font-size: 0.92rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Miraj Acoustic Workshop Ledger",
+    "overview": "SurBench pairs a dark oiled-teak instrument transport dock with a warm, unbleached parchment acoustic ledger. Built for vocalists, instrumentalists, and percussion learners seated at arm's length during daily riyaaz, every surface prioritizes mid-phrase glanceability—putting taal matra position, live shruti pitch deviation, tonic Sa Hz, and instrument channel mix into crisp, high-contrast focus without visual glare.\n\nThe aesthetic rejects dark-burgundy skeuomorphic wood-grain clones and neon-lit DAW dashboards. Instead, it anchors interactive controls inside tactile espresso tiles on the left rail while keeping raga, taal, tempo, and preset work on calm paper panels bounded by 1px hairline rules and calibrated tabular readouts.",
+    "keyCharacteristics": [
+      "Dual-Surface Polarity: Deep oiled-teak transport dock (#1c1510) paired with an unbleached parchment workspace (#f7f3eb).",
+      "Flat Ledger Precision: Zero drop shadows; hierarchy is established solely through tonal stepping, typographic weight, and 1px hairline borders (#d8cebe).",
+      "Calibrated Acoustic Signals: Burnished brass (#b45309) marks primary transport and active states, vermilion (#b91c1c) signals Sam (beat 1) and recording, and sage green (#15803d) locks onto on-pitch intonation.",
+      "Tabular Glanceability: Monospace JetBrains Mono with tabular-nums prevents jitter on live Hz, cents, and BPM readouts."
+    ],
+    "rules": [
+      {
+        "name": "The Three-Signal Discipline Rule",
+        "body": "Never introduce decorative blues, purples, or neon highlights. Brass (#b45309), vermilion (#b91c1c), and sage (#15803d) are reserved strictly for transport/control focus, Sam/recording state, and pitch lock so musicians read system state peripherally without decoding new colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teak-and-Parchment Polarity Rule",
+        "body": "Keep instrument mixing and continuous transport anchored in the dark #1c1510 rail while all analytical configuration, calibration scales, and notation stay on #f7f3eb / #fdfbf7 paper surfaces. Never mix dark rail tiles into general session panels (except physical acoustic boards like the Swarmandal harp).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numeric Rule",
+        "body": "Every numeric readout that updates during playback or tuning (Hz, cents deviation, BPM, cycle counter, volume percentage, stereo pan) must carry .mono (JetBrains Mono with font-variant-numeric: tabular-nums) so digits never shift horizontally mid-practice.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Ledger Rule",
+        "body": "Never add drop shadows, ambient blurs, or glassmorphism to panels, buttons, or rail tiles. Separate planes strictly with 1px borders (--border-hairline or --rail-border) and controlled surface lightness steps.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use .mono (JetBrains Mono + tabular-nums) on every live or numeric value (Hz, cents, BPM, cycle count, pan, volume %).",
+      "Do pair 1px borders (#d8cebe, #b6a792, #3a2c22) with surface tone shifts instead of drop shadows to separate panels and controls.",
+      "Do preserve keyboard :focus-visible (2px solid #d97706 with 2px offset) and @media (prefers-reduced-motion: reduce) support on every interactive element.",
+      "Do keep Sam and recording states strictly in #b91c1c and in-tune pitch lock strictly in #15803d."
+    ],
+    "donts": [
+      "Don't add box-shadow, glowing neon accents, or dark-burgundy/purple skeuomorphic gradients anywhere in the workspace.",
+      "Don't place bright #f7f3eb or #fdfbf7 panels inside the left #1c1510 instrument rail, or dark #241b15 mixer cards into general session configuration panels.",
+      "Don't use variable-width sans-serif digits for live pitch, tempo, or meter readouts.",
+      "Don't gate or style any studio feature as locked, \"Pro\", or disabled behind a paywall badge."
+    ]
+  }
+}
