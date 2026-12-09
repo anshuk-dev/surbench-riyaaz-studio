@@ -38,7 +38,7 @@ export function RagaShrutiView({
   );
 
   const toggleCustomSwara = (id: number) => {
-    if (id === 0) return; // Sa is always root
+    if (id === 0) return;
     setCustomSwaras((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id].sort((a, b) => a - b)
     );
@@ -65,17 +65,16 @@ export function RagaShrutiView({
   };
 
   return (
-    <div className="two-col">
-      {/* Left: Raga Catalog + Custom Raga Creator */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <section className="panel" aria-label="Raga library">
-          <div className="panel-head">
-            <h2 className="panel-title">Raga Library ({ragas.length})</h2>
+    <div className="two-col-ruled">
+      <div style={{ display: 'flex', flexDirection: 'column', borderRight: '1px solid var(--rule-hairline)' }}>
+        <section className="ledger-section" aria-label="Raga library">
+          <div className="zone-header">
+            <h2 className="zone-title">Raga Library ({ragas.length})</h2>
             <input
               type="search"
               className="field-input"
-              style={{ width: 200 }}
-              placeholder="Filter raga or thaat..."
+              style={{ width: 190 }}
+              placeholder="Filter raga or thaat"
               aria-label="Filter ragas"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -85,11 +84,11 @@ export function RagaShrutiView({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))',
-              gap: 8,
+              gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))',
+              borderTop: '1px solid var(--rule-hairline)',
+              borderLeft: '1px solid var(--rule-hairline)',
               maxHeight: 330,
-              overflowY: 'auto',
-              paddingRight: 4
+              overflowY: 'auto'
             }}
           >
             {filteredRagas.map((r) => {
@@ -98,14 +97,15 @@ export function RagaShrutiView({
                 <button
                   key={r.id}
                   type="button"
-                  className={`preset-tile ${isSel ? 'is-selected' : ''}`}
+                  className={`preset-row ${isSel ? 'is-selected' : ''}`}
+                  style={{ padding: '9px 10px', textAlign: 'left', border: 'none', borderRight: '1px solid var(--rule-hairline)', borderBottom: '1px solid var(--rule-hairline)' }}
                   onClick={() => onSelectRaga(r.id)}
                 >
-                  <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+                  <div style={{ fontWeight: 600, fontSize: '0.88rem' }}>
                     {r.name} {r.isCustom ? '(Custom)' : ''}
                   </div>
-                  <div style={{ fontSize: '0.76rem', opacity: 0.8 }}>{r.thaat} · {r.prahar}</div>
-                  <div className="mono" style={{ fontSize: '0.73rem', opacity: 0.78 }}>
+                  <div style={{ fontSize: '0.74rem', opacity: 0.8 }}>{r.thaat} · {r.prahar}</div>
+                  <div className="mono" style={{ fontSize: '0.71rem', opacity: 0.78 }}>
                     {r.swaras.map((s) => SWARAS[s].short).join(' ')}
                   </div>
                 </button>
@@ -114,17 +114,17 @@ export function RagaShrutiView({
           </div>
         </section>
 
-        <section className="panel" aria-label="Custom raga builder">
-          <div className="panel-head">
-            <h2 className="panel-title">Create Custom Raga</h2>
-            <span className="panel-meta">Sa is fixed root</span>
+        <section className="ledger-section" style={{ borderBottom: 'none' }} aria-label="Custom raga builder">
+          <div className="zone-header">
+            <h2 className="zone-title">Create Custom Raga</h2>
+            <span className="zone-meta">Sa is fixed root</span>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 140px', gap: 8, marginBottom: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 140px', gap: 8 }}>
             <input
               type="text"
               className="field-input"
-              placeholder="New Raga name..."
+              placeholder="New Raga name"
               aria-label="Custom raga name"
               value={customName}
               onChange={(e) => setCustomName(e.target.value)}
@@ -139,14 +139,14 @@ export function RagaShrutiView({
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 6, marginBottom: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 4 }}>
             {SWARAS.map((s) => {
               const on = customSwaras.includes(s.id);
               return (
                 <button
                   key={s.id}
                   type="button"
-                  className={`tile-btn ${on ? 'is-selected' : ''}`}
+                  className={`ledger-key ${on ? 'is-selected' : ''}`}
                   onClick={() => toggleCustomSwara(s.id)}
                   disabled={s.id === 0}
                 >
@@ -156,24 +156,25 @@ export function RagaShrutiView({
             })}
           </div>
 
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={handleCreateCustom}
-            disabled={!customName.trim()}
-          >
-            <Plus size={14} />
-            <span>Save &amp; Load Custom Raga</span>
-          </button>
+          <div>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={handleCreateCustom}
+              disabled={!customName.trim()}
+            >
+              <Plus size={14} />
+              <span>Save &amp; Load Custom Raga</span>
+            </button>
+          </div>
         </section>
       </div>
 
-      {/* Right: 22-Shruti Microtonal Tuning Table */}
-      <section className="panel" aria-label="Shruti microtonal fine tuning">
-        <div className="panel-head">
+      <section className="ledger-section" style={{ borderBottom: 'none' }} aria-label="Shruti microtonal fine tuning">
+        <div className="zone-header">
           <div>
-            <h2 className="panel-title">Shruti Micro-Tuning · {activeRaga.name}</h2>
-            <span className="panel-meta">
+            <h2 className="zone-title">Shruti Micro-Tuning · {activeRaga.name}</h2>
+            <span className="zone-sub">
               Hold any Swara button to audition · Just Intonation + custom cents offset
             </span>
           </div>
@@ -183,7 +184,7 @@ export function RagaShrutiView({
           </button>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid var(--rule-hairline)' }}>
           {SWARAS.map((s) => {
             const inRaga = activeRaga.swaras.includes(s.id);
             const offset = shrutiOffsets[s.id] ?? 0;
@@ -192,20 +193,18 @@ export function RagaShrutiView({
                 key={s.id}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '76px 1fr 64px',
+                  gridTemplateColumns: '72px 1fr 60px',
                   alignItems: 'center',
                   gap: 10,
-                  padding: '6px 8px',
-                  borderRadius: 6,
-                  background: inRaga ? 'var(--surface-ground)' : 'transparent',
-                  border: inRaga ? '1px solid var(--border-hairline)' : '1px solid transparent',
-                  opacity: inRaga ? 1 : 0.52
+                  padding: '6px 4px',
+                  borderBottom: '1px solid var(--rule-hairline)',
+                  opacity: inRaga ? 1 : 0.48
                 }}
               >
                 <button
                   type="button"
-                  className={`tile-btn ${inRaga ? 'is-selected' : ''}`}
-                  style={{ padding: '5px 6px', fontSize: '0.82rem' }}
+                  className={`ledger-key ${inRaga ? 'is-selected' : ''}`}
+                  style={{ padding: '4px 6px', fontSize: '0.8rem' }}
                   onPointerDown={() => onAuditionSwara(s.id)}
                   onPointerUp={() => onAuditionStop(s.id)}
                   onPointerLeave={() => onAuditionStop(s.id)}
@@ -214,7 +213,7 @@ export function RagaShrutiView({
                 </button>
 
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                     <span style={{ fontWeight: 600 }}>{s.name}</span>
                     <span className="mono" style={{ color: 'var(--ink-muted)' }}>
                       JI {s.justCents.toFixed(1)}c
@@ -231,7 +230,7 @@ export function RagaShrutiView({
                   />
                 </div>
 
-                <span className="mono" style={{ fontSize: '0.82rem', fontWeight: 600, textAlign: 'right' }}>
+                <span className="mono" style={{ fontSize: '0.8rem', fontWeight: 600, textAlign: 'right' }}>
                   {offset >= 0 ? `+${offset}c` : `${offset}c`}
                 </span>
               </div>

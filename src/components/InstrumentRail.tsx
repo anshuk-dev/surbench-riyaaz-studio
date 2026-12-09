@@ -54,12 +54,12 @@ export function InstrumentRail({
       <div className="rail-header">
         <div>
           <h1 className="brand-title">SurBench</h1>
-          <span className="brand-sub">Miraj Acoustic Riyaaz Studio</span>
+          <span className="brand-sub">Acoustic Riyaaz Workbench</span>
         </div>
-        <span className="free-pill">Free Studio</span>
+        <span className="free-tag mono">Open</span>
       </div>
 
-      <div className="master-card">
+      <div className="master-strip">
         <div className="master-row">
           <div style={{ minWidth: 0 }}>
             <div className="master-session-name" title={sessionName}>
@@ -73,14 +73,14 @@ export function InstrumentRail({
             onClick={onTogglePlay}
             aria-pressed={isPlaying}
           >
-            {isPlaying ? <Square size={15} /> : <Play size={15} />}
+            {isPlaying ? <Square size={14} /> : <Play size={14} />}
             <span>{isPlaying ? 'Stop' : 'Start'}</span>
           </button>
         </div>
 
-        <div className="master-row master-meta mono" style={{ fontSize: '0.78rem' }}>
+        <div className="master-row master-meta mono" style={{ fontSize: '0.76rem' }}>
           <span>
-            Sa: {pitchInfo.note} ({saHz.toFixed(1)} Hz)
+            Sa {pitchInfo.note} · {saHz.toFixed(1)} Hz
           </span>
           <span>{bpm} BPM · Space</span>
         </div>
@@ -111,7 +111,7 @@ export function InstrumentRail({
           aria-expanded={mobileMixerOpen}
         >
           <SlidersHorizontal size={13} />
-          <span>{mobileMixerOpen ? 'Hide Mixer' : 'Mixer Levels'}</span>
+          <span>{mobileMixerOpen ? 'Hide' : 'Mixer'}</span>
         </button>
       </div>
 
@@ -129,7 +129,7 @@ export function InstrumentRail({
           return (
             <div
               key={id}
-              className={`channel-item ${ch.enabled ? 'is-enabled' : ''} ${ch.muted ? 'is-muted' : ''}`}
+              className={`channel-row ${ch.enabled ? 'is-enabled' : ''} ${ch.muted ? 'is-muted' : ''}`}
             >
               <div className="channel-top">
                 <button
@@ -141,14 +141,23 @@ export function InstrumentRail({
                   <span className="channel-indicator" aria-hidden="true" />
                   <span style={{ minWidth: 0 }}>
                     <span className="channel-name">{ch.name}</span>
-                    <span className="channel-sub">
-                      {ch.subtitle}
-                      {isTanpura && ch.enabled && isPlaying && stringPulse >= 0
-                        ? ` · Str ${stringPulse + 1}`
-                        : ''}
-                    </span>
+                    <span className="channel-sub">{ch.subtitle}</span>
                   </span>
                 </button>
+
+                {/* Live 4-string pluck ticks for Tanpura channels */}
+                {isTanpura && (
+                  <div className="tanpura-ticks" aria-hidden="true">
+                    {[0, 1, 2, 3].map((sIdx) => (
+                      <span
+                        key={sIdx}
+                        className={`tanpura-tick ${
+                          ch.enabled && isPlaying && stringPulse === sIdx ? 'is-struck' : ''
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
 
                 <div className="channel-actions">
                   <button
@@ -158,7 +167,7 @@ export function InstrumentRail({
                     aria-label={ch.muted ? `Unmute ${ch.name}` : `Mute ${ch.name}`}
                     aria-pressed={ch.muted}
                   >
-                    {ch.muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+                    {ch.muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
                   </button>
                   <button
                     type="button"
@@ -167,7 +176,7 @@ export function InstrumentRail({
                     aria-label={`Balance pan for ${ch.name}`}
                     aria-expanded={expandedPan === id}
                   >
-                    <SlidersHorizontal size={13} />
+                    <SlidersHorizontal size={12} />
                   </button>
                 </div>
               </div>
@@ -183,7 +192,7 @@ export function InstrumentRail({
                     onUpdateChannel(id, { volume: Number(e.target.value) / 100 })
                   }
                 />
-                <span className="mono" style={{ fontSize: '0.76rem', textAlign: 'right' }}>
+                <span className="mono" style={{ fontSize: '0.74rem', textAlign: 'right' }}>
                   {Math.round(ch.volume * 100)}%
                 </span>
               </div>

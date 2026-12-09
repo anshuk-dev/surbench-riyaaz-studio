@@ -55,7 +55,6 @@ export function InstrumentsView({
   const [selectedTanpura, setSelectedTanpura] = useState<1 | 2>(1);
   const strummingRef = useRef(false);
 
-  // Computer keyboard support for Harmonium (A W S E D F T G Y H U J K)
   useEffect(() => {
     const keyMap = new Map<string, number>();
     HARMONIUM_NOTES.forEach((n) => keyMap.set(n.keyHint.toLowerCase(), n.semi));
@@ -100,17 +99,16 @@ export function InstrumentsView({
   const activeTuning = TANPURA_TUNINGS[activeTanpuraCfg.tuning];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Harmonium Manual Keyboard */}
-      <section className="panel" aria-label="Playable harmonium keyboard">
-        <div className="panel-head">
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <section className="ledger-section" aria-label="Playable harmonium keyboard">
+        <div className="zone-header">
           <div>
-            <h2 className="panel-title">Playable Harmonium</h2>
-            <span className="panel-meta">
-              Bottom amber border marks {raga.name} swaras · Keyboard keys A–K
+            <h2 className="zone-title">Playable Harmonium</h2>
+            <span className="zone-sub">
+              Brass-outlined keys belong to {raga.name} · Hold click or keyboard A–K
             </span>
           </div>
-          <span className="panel-meta">Hold click or keyboard key to sustain reed</span>
+          <span className="zone-meta mono">Polyphonic double-reed</span>
         </div>
 
         <div className="harmonium-keys">
@@ -148,8 +146,8 @@ export function InstrumentsView({
                   }
                 }}
               >
-                <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>{note.label}</span>
-                <span className="mono" style={{ fontSize: '0.72rem', opacity: 0.72 }}>
+                <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{note.label}</span>
+                <span className="mono" style={{ fontSize: '0.7rem', opacity: 0.72 }}>
                   {note.keyHint}
                 </span>
               </button>
@@ -158,13 +156,12 @@ export function InstrumentsView({
         </div>
       </section>
 
-      <div className="two-col">
-        {/* Swarmandal Interactive Harp */}
-        <section className="panel" aria-label="Swarmandal tuned harp">
-          <div className="panel-head">
+      <div className="two-col-ruled">
+        <section className="ledger-section" aria-label="Swarmandal tuned harp">
+          <div className="zone-header">
             <div>
-              <h2 className="panel-title">Swarmandal ({raga.name})</h2>
-              <span className="panel-meta">Click or drag pointer across strings to strum</span>
+              <h2 className="zone-title">Swarmandal ({raga.name})</h2>
+              <span className="zone-sub">Click or drag pointer across strings to strum</span>
             </div>
             <button type="button" className="btn-primary" onClick={onStrumSwarmandal}>
               Strum All
@@ -193,11 +190,11 @@ export function InstrumentsView({
                   if (strummingRef.current) onPluckSwarmandal(idx);
                 }}
               >
-                <span className="mono" style={{ fontSize: '0.78rem', fontWeight: 600 }}>
+                <span className="mono" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
                   {str.label}
                 </span>
                 <span className="string-wire" aria-hidden="true" />
-                <span className="mono" style={{ fontSize: '0.72rem', opacity: 0.7, textAlign: 'right' }}>
+                <span className="mono" style={{ fontSize: '0.7rem', opacity: 0.7, textAlign: 'right' }}>
                   S{idx + 1}
                 </span>
               </button>
@@ -205,18 +202,17 @@ export function InstrumentsView({
           </div>
         </section>
 
-        {/* Right Column: Tanpura String Tuner + Manual Tabla/Manjeera Pads */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <section className="panel" aria-label="Tanpura string and jawari tuning">
-            <div className="panel-head">
-              <h2 className="panel-title">Tanpura String &amp; Jawari</h2>
-              <div style={{ display: 'flex', gap: 6 }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <section className="ledger-section" aria-label="Tanpura string and jawari tuning">
+            <div className="zone-header">
+              <h2 className="zone-title">Tanpura String &amp; Jawari</h2>
+              <div style={{ display: 'flex', gap: 4 }}>
                 {([1, 2] as const).map((w) => (
                   <button
                     key={w}
                     type="button"
-                    className={`tile-btn ${selectedTanpura === w ? 'is-selected' : ''}`}
-                    style={{ padding: '4px 10px', fontSize: '0.8rem' }}
+                    className={`ledger-key ${selectedTanpura === w ? 'is-selected' : ''}`}
+                    style={{ padding: '4px 10px', fontSize: '0.78rem' }}
                     onClick={() => setSelectedTanpura(w)}
                   >
                     Tanpura {w}
@@ -225,11 +221,11 @@ export function InstrumentsView({
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               <div>
                 <label
                   htmlFor="tanpura-tuning-select"
-                  style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: 4 }}
+                  style={{ display: 'block', fontSize: '0.76rem', fontWeight: 500, marginBottom: 4 }}
                 >
                   String Tuning
                 </label>
@@ -252,7 +248,7 @@ export function InstrumentsView({
               <div>
                 <label
                   htmlFor="tanpura-timbre-select"
-                  style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: 4 }}
+                  style={{ display: 'block', fontSize: '0.76rem', fontWeight: 500, marginBottom: 4 }}
                 >
                   Timbre Profile
                 </label>
@@ -272,11 +268,11 @@ export function InstrumentsView({
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <div>
                 <label
                   htmlFor="tanpura-speed"
-                  style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 600 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 500 }}
                 >
                   <span>Loop Duration</span>
                   <span className="mono">{activeTanpuraCfg.cycleSeconds.toFixed(1)}s</span>
@@ -296,7 +292,7 @@ export function InstrumentsView({
               <div>
                 <label
                   htmlFor="tanpura-jawari"
-                  style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 600 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 500 }}
                 >
                   <span>Jawari Brightness</span>
                   <span className="mono">{Math.round(activeTanpuraCfg.jawari * 100)}%</span>
@@ -314,13 +310,13 @@ export function InstrumentsView({
               </div>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {activeTuning.labels.map((lbl, idx) => (
                 <div
                   key={`${lbl}-${idx}`}
                   style={{ display: 'grid', gridTemplateColumns: '115px 1fr 40px', alignItems: 'center', gap: 8 }}
                 >
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 500 }}>
                     Str {idx + 1}: {lbl}
                   </span>
                   <input
@@ -341,7 +337,7 @@ export function InstrumentsView({
                       onUpdateTanpura(selectedTanpura, { stringGains: next });
                     }}
                   />
-                  <span className="mono" style={{ fontSize: '0.76rem', textAlign: 'right' }}>
+                  <span className="mono" style={{ fontSize: '0.74rem', textAlign: 'right' }}>
                     {Math.round((activeTanpuraCfg.stringGains[idx] ?? 0.85) * 100)}%
                   </span>
                 </div>
@@ -349,29 +345,28 @@ export function InstrumentsView({
             </div>
           </section>
 
-          {/* Manual Tabla & Manjeera Bol Pads */}
-          <section className="panel" aria-label="Manual tabla and manjeera percussion pads">
-            <div className="panel-head">
-              <h2 className="panel-title">Manual Tabla &amp; Manjeera Pads</h2>
+          <section className="ledger-section" style={{ borderBottom: 'none' }} aria-label="Manual tabla and manjeera pads">
+            <div className="zone-header">
+              <h2 className="zone-title">Manual Tabla &amp; Manjeera Pads</h2>
               <button type="button" className="btn-secondary" onClick={onPlayManjeera}>
                 Strike Manjeera
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
               {TABLA_PADS.map((bol) => (
                 <button
                   key={bol}
                   type="button"
-                  className="tile-btn"
-                  style={{ padding: '10px 6px' }}
+                  className="ledger-key"
+                  style={{ padding: '9px 6px' }}
                   onClick={() => onPlayTablaBol(bol)}
                 >
                   {bol}
                 </button>
               ))}
             </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: 8 }}>
+            <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
               Vadi: {SWARAS[raga.vadi]?.short} · Samvadi: {SWARAS[raga.samvadi]?.short} (Dayan tuned to tonic Sa)
             </div>
           </section>

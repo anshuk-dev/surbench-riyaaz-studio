@@ -1,11 +1,6 @@
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
-import {
-  BASE_PITCHES,
-  SWARAS,
-  TAALS,
-  TEMPO_PRESETS
-} from '../data/musicTheory';
+import { BASE_PITCHES, SWARAS, TAALS, TEMPO_PRESETS } from '../data/musicTheory';
 import type { RagaDef, SessionPreset, TempoRampConfig } from '../types/studio';
 
 interface SessionViewProps {
@@ -84,13 +79,14 @@ export function SessionView({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <div className="session-grid">
-        {/* Column 1: Base Pitch & Calibration */}
-        <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div className="panel-head" style={{ marginBottom: 0 }}>
-            <h2 className="panel-title">Tuned On (Base Sa)</h2>
-            <span className="panel-meta mono">A4 = {a4Freq} Hz</span>
+    <div className="session-ledger">
+      {/* Ruled 3-zone Acoustic Bench */}
+      <div className="bench-grid">
+        {/* Zone 1: Base Pitch & Calibration */}
+        <section className="bench-col" aria-label="Base pitch and octave tuning">
+          <div className="zone-header">
+            <h2 className="zone-title">Tuned On · Base Sa</h2>
+            <span className="zone-meta mono">A4 = {a4Freq} Hz</span>
           </div>
 
           <div className="pitch-grid" role="group" aria-label="Base pitch selector">
@@ -98,24 +94,23 @@ export function SessionView({
               <button
                 key={p.index}
                 type="button"
-                className={`tile-btn ${pitchIndex === p.index ? 'is-selected' : ''}`}
+                className={`ledger-key ${pitchIndex === p.index ? 'is-selected' : ''}`}
                 onClick={() => onPitchChange(p.index)}
                 aria-pressed={pitchIndex === p.index}
               >
-                <div>{p.note}</div>
-                <div style={{ fontSize: '0.7rem', fontWeight: 400, opacity: 0.78 }}>
-                  {p.hindustani}
-                </div>
+                <span className="ledger-key-note">{p.note}</span>
+                <span className="ledger-key-sub">{p.hindustani}</span>
               </button>
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4 }}>
             {([-1, 0, 1] as const).map((oct) => (
               <button
                 key={oct}
                 type="button"
-                className={`tile-btn ${octaveShift === oct ? 'is-selected' : ''}`}
+                className={`ledger-key ${octaveShift === oct ? 'is-selected' : ''}`}
+                style={{ padding: '6px 4px' }}
                 onClick={() => onOctaveChange(oct)}
                 aria-pressed={octaveShift === oct}
               >
@@ -124,11 +119,11 @@ export function SessionView({
             ))}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
               <label
                 htmlFor="fine-cents-range"
-                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 600 }}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 500 }}
               >
                 <span>Fine Tune</span>
                 <span className="mono">{fineCents >= 0 ? `+${fineCents}` : fineCents}c</span>
@@ -146,7 +141,7 @@ export function SessionView({
             <div>
               <label
                 htmlFor="a4-range"
-                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 600 }}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 500 }}
               >
                 <span>A4 Ref</span>
                 <span className="mono">{a4Freq} Hz</span>
@@ -161,12 +156,12 @@ export function SessionView({
               />
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Column 2: Raga & Taal Selection */}
-        <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div className="panel-head" style={{ marginBottom: 0 }}>
-            <h2 className="panel-title">Raga &amp; Taal</h2>
+        {/* Zone 2: Raga, Taal & Laya */}
+        <section className="bench-col" aria-label="Raga, taal, and laya selection">
+          <div className="zone-header">
+            <h2 className="zone-title">Raga &amp; Taal</h2>
             <button type="button" className="btn-secondary" onClick={onOpenRagaTab}>
               Edit Shruti
             </button>
@@ -175,9 +170,9 @@ export function SessionView({
           <div>
             <label
               htmlFor="session-raga-select"
-              style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: 4 }}
+              style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, marginBottom: 4, color: 'var(--ink-secondary)' }}
             >
-              Raga ({raga.thaat} Thaat)
+              Raga · {raga.thaat} Thaat · {raga.prahar}
             </label>
             <select
               id="session-raga-select"
@@ -191,15 +186,24 @@ export function SessionView({
                 </option>
               ))}
             </select>
-            <div style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', marginTop: 6 }}>
-              Swaras: {raga.swaras.map((idx) => SWARAS[idx].short).join(' · ')}
+
+            <div className="swara-ladder" aria-label="Active raga swaras">
+              {raga.swaras.map((idx) => (
+                <span
+                  key={idx}
+                  className={`swara-pill mono ${idx === raga.vadi ? 'is-vadi' : ''}`}
+                  title={idx === raga.vadi ? 'Vadi (king note)' : SWARAS[idx].name}
+                >
+                  {SWARAS[idx].short}
+                </span>
+              ))}
             </div>
           </div>
 
           <div>
             <label
               htmlFor="session-taal-select"
-              style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, marginBottom: 4 }}
+              style={{ display: 'block', fontSize: '0.8rem', fontWeight: 500, marginBottom: 4, color: 'var(--ink-secondary)' }}
             >
               Taal (Rhythmic Cycle)
             </label>
@@ -218,16 +222,16 @@ export function SessionView({
           </div>
 
           <div>
-            <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: 6 }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 500, marginBottom: 6, color: 'var(--ink-secondary)' }}>
               7 Tempo Layas
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
               {TEMPO_PRESETS.map((preset) => (
                 <button
                   key={preset.label}
                   type="button"
-                  className={`tile-btn ${Math.abs(bpm - preset.bpm) <= 8 ? 'is-selected' : ''}`}
-                  style={{ padding: '5px 8px', fontSize: '0.78rem' }}
+                  className={`ledger-key ${Math.abs(bpm - preset.bpm) <= 8 ? 'is-selected' : ''}`}
+                  style={{ padding: '4px 8px', fontSize: '0.76rem' }}
                   onClick={() => onBpmChange(preset.bpm)}
                 >
                   {preset.label}
@@ -235,15 +239,13 @@ export function SessionView({
               ))}
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Column 3: BPM & Progressive Auto-Ramp */}
-        <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div className="panel-head" style={{ marginBottom: 0 }}>
-            <h2 className="panel-title">Tempo &amp; Speed Ramp</h2>
-            <span className="mono" style={{ fontSize: '1.25rem', fontWeight: 700 }}>
-              {bpm} BPM
-            </span>
+        {/* Zone 3: Tempo & Progressive Speed Ramp */}
+        <section className="bench-col" aria-label="Tempo and progressive BPM ramp">
+          <div className="zone-header" style={{ alignItems: 'baseline' }}>
+            <h2 className="zone-title">Tempo</h2>
+            <span className="bpm-figure mono">{bpm} BPM</span>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -295,14 +297,14 @@ export function SessionView({
 
           <div
             style={{
-              borderTop: '1px solid var(--border-hairline)',
+              borderTop: '1px solid var(--rule-hairline)',
               paddingTop: 10,
               display: 'flex',
               flexDirection: 'column',
               gap: 8
             }}
           >
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', fontWeight: 600 }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.84rem', fontWeight: 500 }}>
               <input
                 type="checkbox"
                 checked={ramp.enabled}
@@ -313,7 +315,7 @@ export function SessionView({
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
               <div>
-                <label htmlFor="ramp-pct" style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
+                <label htmlFor="ramp-pct" style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
                   Increase %
                 </label>
                 <input
@@ -327,7 +329,7 @@ export function SessionView({
                 />
               </div>
               <div>
-                <label htmlFor="ramp-cycles" style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
+                <label htmlFor="ramp-cycles" style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
                   Every cycles
                 </label>
                 <input
@@ -341,7 +343,7 @@ export function SessionView({
                 />
               </div>
               <div>
-                <label htmlFor="ramp-till" style={{ fontSize: '0.75rem', color: 'var(--ink-secondary)' }}>
+                <label htmlFor="ramp-till" style={{ fontSize: '0.74rem', color: 'var(--ink-secondary)' }}>
                   Till BPM
                 </label>
                 <input
@@ -356,28 +358,26 @@ export function SessionView({
               </div>
             </div>
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* Bottom: In-place Session Presets */}
-      <section className="panel" aria-label="Saved practice sessions">
-        <div className="panel-head" style={{ flexWrap: 'wrap' }}>
+      {/* Ruled Saved Presets Strip */}
+      <section className="presets-band" aria-label="Saved practice sessions">
+        <div className="zone-header" style={{ flexWrap: 'wrap', gap: 10 }}>
           <div>
-            <h2 className="panel-title">Practice Sessions &amp; Presets</h2>
-            <span className="panel-meta">
-              Click any preset to load immediately; saved in browser storage
-            </span>
+            <h2 className="zone-title">Practice Ledger &amp; Presets</h2>
+            <span className="zone-sub">Single-click recall · stored locally in browser</span>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
             <input
               type="text"
               className="field-input"
-              style={{ width: 220 }}
+              style={{ width: 210 }}
               aria-label="Session name"
               value={sessionName}
               onChange={(e) => onSessionNameChange(e.target.value)}
-              placeholder="Session name..."
+              placeholder="Session name"
             />
             <button type="button" className="btn-primary" onClick={onSavePreset}>
               <Save size={14} />
@@ -390,7 +390,7 @@ export function SessionView({
           </div>
         </div>
 
-        <div className="presets-grid">
+        <div className="presets-strip">
           {presets.map((p) => {
             const pRaga = ragas.find((r) => r.id === p.ragaId)?.name ?? p.ragaId;
             const pTaal = TAALS.find((t) => t.id === p.taalId)?.name ?? p.taalId;
@@ -400,40 +400,29 @@ export function SessionView({
             return (
               <div
                 key={p.id}
-                className={`preset-tile ${isSel ? 'is-selected' : ''}`}
-                style={{ position: 'relative' }}
+                className={`preset-row ${isSel ? 'is-selected' : ''}`}
               >
                 <button
                   type="button"
                   onClick={() => onLoadPreset(p)}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    padding: 0,
-                    textAlign: 'left',
-                    color: 'inherit'
-                  }}
+                  className="preset-load-btn"
                 >
-                  <div style={{ fontWeight: 700, fontSize: '0.94rem', paddingRight: 24 }}>
-                    {p.name}
-                  </div>
-                  <div
+                  <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{p.name}</span>
+                  <span
                     className="mono"
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
-                      alignItems: 'center',
                       gap: 6,
                       fontSize: '0.72rem',
-                      opacity: 0.82,
-                      marginTop: 4
+                      opacity: 0.82
                     }}
                   >
                     <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {pPitch} · {pRaga} · {pTaal}
                     </span>
                     <span style={{ flexShrink: 0, fontWeight: 600 }}>{p.bpm} BPM</span>
-                  </div>
+                  </span>
                 </button>
 
                 {presets.length > 1 && (
@@ -441,16 +430,7 @@ export function SessionView({
                     type="button"
                     aria-label={`Delete preset ${p.name}`}
                     onClick={() => onDeletePreset(p.id)}
-                    style={{
-                      position: 'absolute',
-                      top: 8,
-                      right: 8,
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 4,
-                      color: 'inherit',
-                      opacity: 0.7
-                    }}
+                    className="preset-del-btn"
                   >
                     <Trash2 size={14} />
                   </button>

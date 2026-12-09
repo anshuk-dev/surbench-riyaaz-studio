@@ -36,12 +36,11 @@ export function FxRecorderView({
   const musicPct = Math.min(100, Math.round(musicRms * 350));
 
   return (
-    <div className="two-col">
-      {/* Left: Master EQ, Convolution Reverb & Envelope */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <section className="panel" aria-label="3-band equalizer">
-          <div className="panel-head">
-            <h2 className="panel-title">Master Equalizer (EQ)</h2>
+    <div className="two-col-ruled">
+      <div style={{ display: 'flex', flexDirection: 'column', borderRight: '1px solid var(--rule-hairline)' }}>
+        <section className="ledger-section" aria-label="3-band equalizer">
+          <div className="zone-header">
+            <h2 className="zone-title">Master Equalizer (EQ)</h2>
             <button type="button" className="btn-secondary" onClick={onResetFx}>
               <RotateCcw size={14} />
               <span>Reset All FX</span>
@@ -58,7 +57,7 @@ export function FxRecorderView({
                 key={band.key}
                 style={{ display: 'grid', gridTemplateColumns: '110px 1fr 56px', alignItems: 'center', gap: 10 }}
               >
-                <span style={{ fontSize: '0.84rem', fontWeight: 600 }}>{band.label}</span>
+                <span style={{ fontSize: '0.84rem', fontWeight: 500 }}>{band.label}</span>
                 <input
                   type="range"
                   min={-12}
@@ -68,7 +67,7 @@ export function FxRecorderView({
                   aria-label={band.label}
                   onChange={(e) => onUpdateFx({ [band.key]: Number(e.target.value) })}
                 />
-                <span className="mono" style={{ fontSize: '0.8rem', textAlign: 'right' }}>
+                <span className="mono" style={{ fontSize: '0.78rem', textAlign: 'right' }}>
                   {band.val >= 0 ? `+${band.val.toFixed(1)}` : band.val.toFixed(1)} dB
                 </span>
               </div>
@@ -76,14 +75,14 @@ export function FxRecorderView({
           </div>
         </section>
 
-        <section className="panel" aria-label="Reverb and envelope shaping">
-          <div className="panel-head">
-            <h2 className="panel-title">Acoustic Room Reverb &amp; ADSR Envelope</h2>
+        <section className="ledger-section" style={{ borderBottom: 'none' }} aria-label="Reverb and envelope shaping">
+          <div className="zone-header">
+            <h2 className="zone-title">Acoustic Room Reverb &amp; ADSR Envelope</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-secondary)' }}>
                 Reverb Chamber
               </div>
               {[
@@ -93,7 +92,7 @@ export function FxRecorderView({
                 { key: 'reverbWidth' as const, label: 'Stereo Width', val: fx.reverbWidth }
               ].map((ctrl) => (
                 <div key={ctrl.key}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                     <span>{ctrl.label}</span>
                     <span className="mono">{Math.round(ctrl.val * 100)}%</span>
                   </div>
@@ -110,11 +109,11 @@ export function FxRecorderView({
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-secondary)' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-secondary)' }}>
                 Pluck &amp; Reed Envelope
               </div>
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span>Attack</span>
                   <span className="mono">{Math.round(fx.envAttack * 1000)} ms</span>
                 </div>
@@ -129,7 +128,7 @@ export function FxRecorderView({
               </div>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span>Decay</span>
                   <span className="mono">{fx.envDecay.toFixed(2)} s</span>
                 </div>
@@ -144,7 +143,7 @@ export function FxRecorderView({
               </div>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span>Sustain</span>
                   <span className="mono">{Math.round(fx.envSustain * 100)}%</span>
                 </div>
@@ -159,7 +158,7 @@ export function FxRecorderView({
               </div>
 
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span>Release</span>
                   <span className="mono">{fx.envRelease.toFixed(2)} s</span>
                 </div>
@@ -177,12 +176,11 @@ export function FxRecorderView({
         </section>
       </div>
 
-      {/* Right: Practice Session Recorder & Mix Levels */}
-      <section className="panel" aria-label="Practice session recorder" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div className="panel-head" style={{ marginBottom: 0 }}>
+      <section className="ledger-section" style={{ borderBottom: 'none' }} aria-label="Practice session recorder">
+        <div className="zone-header">
           <div>
-            <h2 className="panel-title">Practice Session Recorder</h2>
-            <span className="panel-meta">
+            <h2 className="zone-title">Practice Session Recorder</h2>
+            <span className="zone-sub">
               Mix microphone + accompaniment levels and download locally
             </span>
           </div>
@@ -200,26 +198,19 @@ export function FxRecorderView({
           <div
             style={{
               padding: '8px 12px',
-              borderRadius: 6,
+              border: '1px solid var(--signal-sam)',
               background: 'var(--signal-sam-soft)',
               color: 'var(--signal-sam)',
               fontSize: '0.84rem'
             }}
           >
-            Microphone note: {micError} (Accompaniment-only recording still works.)
+            Microphone note: {micError} (Accompaniment-only recording still works)
           </div>
         )}
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-          <div
-            style={{
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 6,
-              padding: 12,
-              background: 'var(--surface-ground)'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 600 }}>
+          <div style={{ borderTop: '1px solid var(--rule-hairline)', paddingTop: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>Microphone Input Mix</span>
               <span className="mono">{Math.round(micMixLevel * 100)}%</span>
             </div>
@@ -236,15 +227,8 @@ export function FxRecorderView({
             </div>
           </div>
 
-          <div
-            style={{
-              border: '1px solid var(--border-hairline)',
-              borderRadius: 6,
-              padding: 12,
-              background: 'var(--surface-ground)'
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 600 }}>
+          <div style={{ borderTop: '1px solid var(--rule-hairline)', paddingTop: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 600 }}>
               <span>Accompaniment Mix</span>
               <span className="mono">{Math.round(musicMixLevel * 100)}%</span>
             </div>
@@ -264,17 +248,15 @@ export function FxRecorderView({
 
         <div
           style={{
-            border: '1px solid var(--border-hairline)',
-            borderRadius: 6,
-            padding: 14,
-            background: 'var(--surface-ground)',
+            borderTop: '1px solid var(--rule-hairline)',
+            paddingTop: 14,
             display: 'flex',
             flexDirection: 'column',
             gap: 10
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <strong style={{ fontSize: '0.9rem' }}>
+            <strong style={{ fontSize: '0.88rem' }}>
               {isRecording
                 ? 'Recording live take...'
                 : recordingUrl

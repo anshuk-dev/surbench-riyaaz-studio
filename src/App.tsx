@@ -421,13 +421,17 @@ export function App() {
           taal={activeTaal}
           activeMatra={activeMatra}
           cycleCount={cycleCount}
+          bpm={bpm}
           isPlaying={isPlaying}
           saHz={saHz}
           pitchIndex={pitchIndex}
+          raga={activeRaga}
+          shrutiOffsets={shrutiOffsets}
           micEnabled={micEnabled}
           micError={micError}
           onToggleMic={handleToggleMic}
           pitchReading={pitchReading}
+          onStrikeBol={(bol: BolType) => engineRef.current?.triggerTablaBol(bol)}
         />
 
         {activeTab === 'session' && (
