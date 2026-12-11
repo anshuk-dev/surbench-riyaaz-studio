@@ -7,6 +7,7 @@ import { InstrumentRail } from './components/InstrumentRail';
 import { InstrumentsView } from './components/InstrumentsView';
 import { RagaShrutiView } from './components/RagaShrutiView';
 import { SessionView } from './components/SessionView';
+import { UpdatePromptBar, type AndroidUpdateProgress } from './components/UpdatePromptBar';
 import {
   DEFAULT_FX,
   DEFAULT_RAGAS,
@@ -14,6 +15,12 @@ import {
   TAALS,
   getSaFrequency
 } from './data/musicTheory';
+import {
+  checkForUpdates,
+  getRuntimePlatform,
+  type RemoteVersionManifest
+} from './services/updater';
+import { APP_VERSION } from './version';
 import type {
   BolType,
   FxState,
@@ -111,9 +118,45 @@ export function App() {
   // Recording State
   const [isRecording, setIsRecording] = useState(false);
   const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
+  const [recordingWavUrl, setRecordingWavUrl] = useState<string | null>(null);
+  const [recordingExt, setRecordingExt] = useState('webm');
   const [recordingDuration, setRecordingDuration] = useState(0);
   const [micMixLevel, setMicMixLevel] = useState(0.95);
   const [musicMixLevel, setMusicMixLevel] = useState(0.85);
+
+  // Harmonium & Wake Lock State
+  const [autoLehra, setAutoLehra] = useState(true);
+  const [harmoniumOctave, setHarmoniumOctave] = useState<-1 | 0 | 1>(0);
+
+  // Online Update & Platform State
+  const platform = useMemo(() => getRuntimePlatform(), []);
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof window !== 'undefined' && window.SurBenchAndroid
+      ? window.SurBenchAndroid.isOnline()
+      : typeof navigator !== 'undefined'
+        ? navigator.onLine
+        : true
+  );
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateManifest, setUpdateManifest] = useState<RemoteVersionManifest | null>(null);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
+  const [updateStatusText, setUpdateStatusText] = useState<string | null>(null);
+  const [currentVersion, setCurrentVersion] = useState(() => {
+    try {
+      const raw = typeof window !== 'undefined' ? window.SurBenchAndroid?.getAppInfo() : undefined;
+      if (raw) {
+        const parsed = JSON.parse(raw) as { versionName?: string };
+        if (parsed.versionName) return parsed.versionName;
+      }
+    } catch {
+      // ignore
+    }
+    return APP_VERSION;
+  });
+  const [androidProgress, setAndroidProgress] = useState<AndroidUpdateProgress>({
+    status: 'idle',
+    progress: 0
+  });
 
   const engineRef = useRef<RiyaazEngine | null>(null);
   if (!engineRef.current) {
@@ -157,9 +200,11 @@ export function App() {
         setMicRms(mic);
         setMusicRms(music);
       },
-      onRecordingState: (rec, url, dur) => {
+      onRecordingState: (rec, url, dur, wavUrl, ext) => {
         setIsRecording(rec);
         setRecordingUrl(url);
+        setRecordingWavUrl(wavUrl);
+        setRecordingExt(ext);
         setRecordingDuration(dur);
       }
     });
@@ -182,7 +227,9 @@ export function App() {
       shrutiOffsets,
       tanpura1,
       tanpura2,
-      ramp
+      ramp,
+      autoLehra,
+      harmoniumOctave
     });
   }, [
     pitchIndex,
@@ -195,8 +242,101 @@ export function App() {
     shrutiOffsets,
     tanpura1,
     tanpura2,
-    ramp
+    ramp,
+    autoLehra,
+    harmoniumOctave
   ]);
+
+  // Screen Wake Lock during active playback
+  useEffect(() => {
+    window.SurBenchAndroid?.setKeepScreenOn(isPlaying);
+    let sentinel: WakeLockSentinel | null = null;
+    if (isPlaying && 'wakeLock' in navigator) {
+      void navigator.wakeLock
+        .request('screen')
+        .then((s) => {
+          sentinel = s;
+        })
+        .catch(() => {
+          // ignore unsupported/battery-saver rejection
+        });
+    }
+    return () => {
+      if (sentinel) void sentinel.release().catch(() => {});
+    };
+  }, [isPlaying]);
+
+  const runUpdateCheck = useCallback(async (manual = false) => {
+    setCheckingUpdate(true);
+    if (manual) setUpdateStatusText(null);
+    const res = await checkForUpdates();
+    setCurrentVersion(res.currentVersion);
+    setCheckingUpdate(false);
+
+    if (res.error) {
+      if (manual) setUpdateStatusText(res.error);
+      return;
+    }
+
+    if (res.hasUpdate && res.manifest) {
+      setUpdateManifest(res.manifest);
+      setUpdateDismissed(false);
+      setUpdateStatusText(`v${res.manifest.version} available`);
+    } else {
+      setUpdateManifest(null);
+      if (manual) setUpdateStatusText(`Up to date (v${res.currentVersion})`);
+    }
+  }, []);
+
+  // Auto-check on launch when online + whenever device reconnects to internet
+  useEffect(() => {
+    if (isOnline) {
+      void runUpdateCheck(false);
+    }
+
+    const handleOnline = () => {
+      setIsOnline(true);
+      void runUpdateCheck(false);
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    window.__onSurBenchNetworkChange = (online: boolean) => {
+      setIsOnline(online);
+      if (online) void runUpdateCheck(false);
+    };
+    window.__onSurBenchApkProgress = (status: string, progress: number, message?: string) => {
+      setAndroidProgress({
+        status: status as AndroidUpdateProgress['status'],
+        progress,
+        message
+      });
+    };
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      window.__onSurBenchNetworkChange = undefined;
+      window.__onSurBenchApkProgress = undefined;
+    };
+  }, [isOnline, runUpdateCheck]);
+
+  const handleUpgradeNow = () => {
+    if (!updateManifest) return;
+    if (platform === 'android' && window.SurBenchAndroid) {
+      setAndroidProgress({ status: 'downloading', progress: 0, message: 'Starting APK download...' });
+      window.SurBenchAndroid.downloadAndInstallUpdate(updateManifest.androidApkUrl);
+      return;
+    }
+    if (platform === 'macos') {
+      window.open(updateManifest.macosDmgUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    window.location.reload();
+  };
 
   useEffect(() => {
     engineRef.current?.updateChannels(channels);
@@ -366,6 +506,11 @@ export function App() {
         channels={channels}
         onUpdateChannel={handleUpdateChannel}
         activeTanpuraString={activeTanpuraString}
+        appVersion={currentVersion}
+        isOnline={isOnline}
+        checkingUpdate={checkingUpdate}
+        updateStatusText={updateStatusText}
+        onCheckUpdates={() => void runUpdateCheck(true)}
       />
 
       <main className="workspace">
@@ -416,6 +561,17 @@ export function App() {
             </button>
           </div>
         </header>
+
+        {updateManifest && !updateDismissed && (
+          <UpdatePromptBar
+            currentVersion={currentVersion}
+            manifest={updateManifest}
+            platform={platform}
+            androidProgress={androidProgress}
+            onUpgradeNow={handleUpgradeNow}
+            onDismiss={() => setUpdateDismissed(true)}
+          />
+        )}
 
         <CalibrationStrip
           taal={activeTaal}
@@ -484,6 +640,10 @@ export function App() {
             onStrumSwarmandal={() => engineRef.current?.triggerSwarmandalSweep()}
             onHarmoniumNoteOn={(semi) => engineRef.current?.noteOnHarmonium(semi)}
             onHarmoniumNoteOff={(semi) => engineRef.current?.noteOffHarmonium(semi)}
+            autoLehra={autoLehra}
+            onToggleAutoLehra={setAutoLehra}
+            harmoniumOctave={harmoniumOctave}
+            onChangeHarmoniumOctave={setHarmoniumOctave}
             onPlayTablaBol={(bol: BolType) => engineRef.current?.triggerTablaBol(bol)}
             onPlayManjeera={() => engineRef.current?.triggerManjeera()}
           />
@@ -516,6 +676,8 @@ export function App() {
             isRecording={isRecording}
             onToggleRecord={handleToggleRecord}
             recordingUrl={recordingUrl}
+            recordingWavUrl={recordingWavUrl}
+            recordingExt={recordingExt}
             recordingDuration={recordingDuration}
             micMixLevel={micMixLevel}
             musicMixLevel={musicMixLevel}

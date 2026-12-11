@@ -1,4 +1,4 @@
-import { Play, SlidersHorizontal, Square, Volume2, VolumeX } from 'lucide-react';
+import { Play, RefreshCw, SlidersHorizontal, Square, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import { BASE_PITCHES } from '../data/musicTheory';
 import type { InstrumentChannelState, InstrumentId } from '../types/studio';
@@ -15,6 +15,11 @@ interface InstrumentRailProps {
   channels: Record<InstrumentId, InstrumentChannelState>;
   onUpdateChannel: (id: InstrumentId, patch: Partial<InstrumentChannelState>) => void;
   activeTanpuraString: { 1: number; 2: number };
+  appVersion: string;
+  isOnline: boolean;
+  checkingUpdate: boolean;
+  updateStatusText: string | null;
+  onCheckUpdates: () => void;
 }
 
 const CHANNEL_ORDER: InstrumentId[] = [
@@ -37,7 +42,12 @@ export function InstrumentRail({
   onTogglePlay,
   channels,
   onUpdateChannel,
-  activeTanpuraString
+  activeTanpuraString,
+  appVersion,
+  isOnline,
+  checkingUpdate,
+  updateStatusText,
+  onCheckUpdates
 }: InstrumentRailProps) {
   const [expandedPan, setExpandedPan] = useState<InstrumentId | null>(null);
   const [mobileMixerOpen, setMobileMixerOpen] = useState(false);
@@ -56,7 +66,7 @@ export function InstrumentRail({
           <h1 className="brand-title">SurBench</h1>
           <span className="brand-sub">Acoustic Riyaaz Workbench</span>
         </div>
-        <span className="free-tag mono">Open</span>
+        <span className="free-tag mono">v{appVersion}</span>
       </div>
 
       <div className="master-strip">
@@ -222,6 +232,28 @@ export function InstrumentRail({
             </div>
           );
         })}
+      </div>
+
+      <div className="rail-footer">
+        <div className="rail-footer-row">
+          <span className="mono" style={{ fontSize: '0.73rem', color: 'var(--rail-secondary)' }}>
+            {isOnline ? 'Online' : 'Offline'} · v{appVersion}
+          </span>
+          <button
+            type="button"
+            className="rail-update-btn"
+            onClick={onCheckUpdates}
+            disabled={checkingUpdate}
+          >
+            <RefreshCw size={12} />
+            <span>{checkingUpdate ? 'Checking...' : 'Check Update'}</span>
+          </button>
+        </div>
+        {updateStatusText && (
+          <div style={{ fontSize: '0.72rem', color: '#e6b46c', marginTop: 4 }}>
+            {updateStatusText}
+          </div>
+        )}
       </div>
     </aside>
   );

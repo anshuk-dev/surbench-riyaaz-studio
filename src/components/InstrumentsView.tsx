@@ -13,6 +13,10 @@ interface InstrumentsViewProps {
   onStrumSwarmandal: () => void;
   onHarmoniumNoteOn: (semi: number) => void;
   onHarmoniumNoteOff: (semi: number) => void;
+  autoLehra: boolean;
+  onToggleAutoLehra: (val: boolean) => void;
+  harmoniumOctave: -1 | 0 | 1;
+  onChangeHarmoniumOctave: (oct: -1 | 0 | 1) => void;
   onPlayTablaBol: (bol: BolType) => void;
   onPlayManjeera: () => void;
 }
@@ -48,6 +52,10 @@ export function InstrumentsView({
   onStrumSwarmandal,
   onHarmoniumNoteOn,
   onHarmoniumNoteOff,
+  autoLehra,
+  onToggleAutoLehra,
+  harmoniumOctave,
+  onChangeHarmoniumOctave,
   onPlayTablaBol,
   onPlayManjeera
 }: InstrumentsViewProps) {
@@ -101,14 +109,36 @@ export function InstrumentsView({
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <section className="ledger-section" aria-label="Playable harmonium keyboard">
-        <div className="zone-header">
+        <div className="zone-header" style={{ flexWrap: 'wrap', gap: 10 }}>
           <div>
             <h2 className="zone-title">Playable Harmonium</h2>
             <span className="zone-sub">
               Brass-outlined keys belong to {raga.name} · Hold click or keyboard A–K
             </span>
           </div>
-          <span className="zone-meta mono">Polyphonic double-reed</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', fontWeight: 500 }}>
+              <input
+                type="checkbox"
+                checked={autoLehra}
+                onChange={(e) => onToggleAutoLehra(e.target.checked)}
+              />
+              <span>Auto Lehra on Play</span>
+            </label>
+            <div style={{ display: 'flex', gap: 3 }}>
+              {([-1, 0, 1] as const).map((oct) => (
+                <button
+                  key={oct}
+                  type="button"
+                  className={`ledger-key ${harmoniumOctave === oct ? 'is-selected' : ''}`}
+                  style={{ padding: '4px 8px', fontSize: '0.76rem' }}
+                  onClick={() => onChangeHarmoniumOctave(oct)}
+                >
+                  {oct === -1 ? 'Oct -1' : oct === 0 ? 'Oct 0' : 'Oct +1'}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="harmonium-keys">

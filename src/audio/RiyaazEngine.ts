@@ -21,13 +21,20 @@ import type {
   TanpuraConfig
 } from '../types/studio';
 import { detectPitch } from './pitchDetector';
+import { audioBufferToWavBlob } from './wavEncoder';
 
 export interface EngineCallbacks {
   onBeat?: (matraIndex: number, cycleCount: number, effectiveBpm: number) => void;
   onTanpuraPluck?: (which: 1 | 2, stringIndex: number) => void;
   onSwarmandalPluck?: (stringIndex: number) => void;
   onPitch?: (reading: PitchReading | null, micRms: number, musicRms: number) => void;
-  onRecordingState?: (isRecording: boolean, url: string | null, durationSec: number) => void;
+  onRecordingState?: (
+    isRecording: boolean,
+    url: string | null,
+    durationSec: number,
+    wavUrl: string | null,
+    mimeExt: string
+  ) => void;
 }
 
 interface ChannelNodes {
@@ -79,6 +86,8 @@ export class RiyaazEngine {
   private tanpura2: TanpuraConfig = { ...DEFAULT_TANPURA_2 };
   private fx: FxState = { ...DEFAULT_FX };
   private rampConfig = { enabled: false, increasePct: 5, everyCycles: 4, tillBpm: 180 };
+  private autoLehra = true;
+  private harmoniumOctave: -1 | 0 | 1 = 0;
 
   // Mic, Pitch Detection & Recording
   private micStream: MediaStream | null = null;
@@ -93,9 +102,12 @@ export class RiyaazEngine {
   private recordedChunks: Blob[] = [];
   private recordStartTime = 0;
   private pitchRafId: number | null = null;
+  private meterTimerId: number | null = null;
   private micEnabled = false;
   private isRecording = false;
   private currentBlobUrl: string | null = null;
+  private currentWavUrl: string | null = null;
+  private currentBlobExt = 'webm';
 
   private callbacks: EngineCallbacks = {};
 
@@ -225,6 +237,8 @@ export class RiyaazEngine {
     tanpura1: TanpuraConfig;
     tanpura2: TanpuraConfig;
     ramp: { enabled: boolean; increasePct: number; everyCycles: number; tillBpm: number };
+    autoLehra?: boolean;
+    harmoniumOctave?: -1 | 0 | 1;
   }) {
     this.pitchIndex = params.pitchIndex;
     this.octaveShift = params.octaveShift;
@@ -241,6 +255,8 @@ export class RiyaazEngine {
     this.tanpura1 = params.tanpura1;
     this.tanpura2 = params.tanpura2;
     this.rampConfig = params.ramp;
+    if (params.autoLehra !== undefined) this.autoLehra = params.autoLehra;
+    if (params.harmoniumOctave !== undefined) this.harmoniumOctave = params.harmoniumOctave;
   }
 
   public updateChannels(channels: Record<InstrumentId, InstrumentChannelState>) {
@@ -290,6 +306,7 @@ export class RiyaazEngine {
     this.nextSwarmandalSweepTime = now + 0.8;
 
     this.schedulerTimer = window.setInterval(() => this.scheduleLoop(), 25);
+    this.ensureMeterLoop();
   }
 
   public stop() {
@@ -298,7 +315,20 @@ export class RiyaazEngine {
       clearInterval(this.schedulerTimer);
       this.schedulerTimer = null;
     }
+    if (!this.isRecording && !this.micEnabled && this.meterTimerId !== null) {
+      clearInterval(this.meterTimerId);
+      this.meterTimerId = null;
+    }
     this.stopAllHarmoniumKeys();
+  }
+
+  private ensureMeterLoop() {
+    if (this.meterTimerId !== null) return;
+    this.meterTimerId = window.setInterval(() => {
+      if (!this.micEnabled && (this.isPlaying || this.isRecording)) {
+        this.callbacks.onPitch?.(null, 0, this.readMusicRms());
+      }
+    }, 75);
   }
 
   private scheduleLoop() {
@@ -330,7 +360,7 @@ export class RiyaazEngine {
         }
       }
 
-      if (this.channels.harmonium.enabled && !this.channels.harmonium.muted) {
+      if (this.autoLehra && this.channels.harmonium.enabled && !this.channels.harmonium.muted) {
         const scale = this.raga.aroha.length > 0 ? this.raga.aroha : this.raga.swaras;
         const noteSemis = scale[this.lehraStep % scale.length];
         const beatSec = 60 / Math.max(24, currentBpm);
@@ -636,7 +666,7 @@ export class RiyaazEngine {
     const dest = this.channelNodes.harmonium?.gain;
     if (!dest) return;
     if (this.harmoniumVoices.has(semitoneOffset)) return;
-    const saHz = this.getSaHz() * 2;
+    const saHz = this.getSaHz() * 2 * Math.pow(2, this.harmoniumOctave);
     const freq = getSwaraFrequency(saHz, semitoneOffset, this.shrutiOffsets);
     const voice = this.spawnHarmoniumSustainedVoice(freq, ctx.currentTime, dest);
     this.harmoniumVoices.set(semitoneOffset, voice);
@@ -900,26 +930,52 @@ export class RiyaazEngine {
 
     try {
       this.recordedChunks = [];
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
-        ? 'audio/webm;codecs=opus'
-        : 'audio/webm';
-      this.mediaRecorder = new MediaRecorder(this.recDest.stream, { mimeType });
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac'];
+      const chosenMime = candidates.find((m) => MediaRecorder.isTypeSupported(m));
+      this.currentBlobExt = chosenMime?.includes('mp4') || chosenMime?.includes('aac') ? 'm4a' : 'webm';
+      this.mediaRecorder = chosenMime
+        ? new MediaRecorder(this.recDest.stream, { mimeType: chosenMime })
+        : new MediaRecorder(this.recDest.stream);
+
       this.mediaRecorder.ondataavailable = (ev) => {
         if (ev.data.size > 0) this.recordedChunks.push(ev.data);
       };
       this.mediaRecorder.onstop = () => {
-        const blob = new Blob(this.recordedChunks, { type: mimeType });
+        const blobType = chosenMime || this.recordedChunks[0]?.type || 'audio/webm';
+        const blob = new Blob(this.recordedChunks, { type: blobType });
         if (this.currentBlobUrl) URL.revokeObjectURL(this.currentBlobUrl);
+        if (this.currentWavUrl) URL.revokeObjectURL(this.currentWavUrl);
         this.currentBlobUrl = URL.createObjectURL(blob);
-        const dur = Math.max(1, Math.round((ctx.currentTime - this.recordStartTime) * 10) / 10);
+        this.currentWavUrl = null;
+        const dur = Math.max(0.5, Math.round((ctx.currentTime - this.recordStartTime) * 10) / 10);
         this.isRecording = false;
-        this.callbacks.onRecordingState?.(false, this.currentBlobUrl, dur);
+        this.callbacks.onRecordingState?.(false, this.currentBlobUrl, dur, null, this.currentBlobExt);
+
+        // Decode & build lossless 16-bit WAV asynchronously
+        void blob
+          .arrayBuffer()
+          .then((buf) => ctx.decodeAudioData(buf))
+          .then((audioBuf) => {
+            const wavBlob = audioBufferToWavBlob(audioBuf);
+            this.currentWavUrl = URL.createObjectURL(wavBlob);
+            this.callbacks.onRecordingState?.(
+              false,
+              this.currentBlobUrl,
+              dur,
+              this.currentWavUrl,
+              this.currentBlobExt
+            );
+          })
+          .catch(() => {
+            // keep native blob URL if browser cannot decode its own MediaRecorder container
+          });
       };
 
       this.recordStartTime = ctx.currentTime;
       this.isRecording = true;
+      this.ensureMeterLoop();
       this.mediaRecorder.start(250);
-      this.callbacks.onRecordingState?.(true, this.currentBlobUrl, 0);
+      this.callbacks.onRecordingState?.(true, this.currentBlobUrl, 0, this.currentWavUrl, this.currentBlobExt);
       return { ok: true };
     } catch (err) {
       return {
@@ -937,8 +993,13 @@ export class RiyaazEngine {
 
   public dispose() {
     this.stop();
+    if (this.meterTimerId !== null) {
+      clearInterval(this.meterTimerId);
+      this.meterTimerId = null;
+    }
     void this.toggleMicrophone(false);
     if (this.currentBlobUrl) URL.revokeObjectURL(this.currentBlobUrl);
+    if (this.currentWavUrl) URL.revokeObjectURL(this.currentWavUrl);
     if (this.ctx) {
       void this.ctx.close();
       this.ctx = null;

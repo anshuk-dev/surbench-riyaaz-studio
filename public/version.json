@@ -1,0 +1,14 @@
+{
+  "version": "1.1.0",
+  "versionCode": 2,
+  "publishedAt": "2026-12-12T01:00:00Z",
+  "notes": [
+    "Native Android APK with automatic in-app online update downloader & installer",
+    "Lossless 16-bit WAV export alongside WebM/MP4 session recording",
+    "Harmonium Auto-Lehra vs Manual Keys toggle and keyboard octave shift",
+    "Screen keep-awake during active riyaaz playback"
+  ],
+  "androidApkUrl": "https://github.com/anshuk-dev/surbench-riyaaz-studio/releases/latest/download/SurBench.apk",
+  "macosDmgUrl": "https://github.com/anshuk-dev/surbench-riyaaz-studio/releases/latest/download/SurBench-macOS.dmg",
+  "webUrl": "https://anshuk-dev.github.io/surbench-riyaaz-studio/"
+}

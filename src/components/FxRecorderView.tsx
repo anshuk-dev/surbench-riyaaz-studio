@@ -1,4 +1,5 @@
 import { Download, Mic, RotateCcw, Square } from 'lucide-react';
+import { blobToBase64 } from '../audio/wavEncoder';
 import type { FxState } from '../types/studio';
 
 interface FxRecorderViewProps {
@@ -8,6 +9,8 @@ interface FxRecorderViewProps {
   isRecording: boolean;
   onToggleRecord: () => void;
   recordingUrl: string | null;
+  recordingWavUrl: string | null;
+  recordingExt: string;
   recordingDuration: number;
   micMixLevel: number;
   musicMixLevel: number;
@@ -24,6 +27,8 @@ export function FxRecorderView({
   isRecording,
   onToggleRecord,
   recordingUrl,
+  recordingWavUrl,
+  recordingExt,
   recordingDuration,
   micMixLevel,
   musicMixLevel,
@@ -34,6 +39,23 @@ export function FxRecorderView({
 }: FxRecorderViewProps) {
   const micPct = Math.min(100, Math.round(micRms * 450));
   const musicPct = Math.min(100, Math.round(musicRms * 350));
+
+  const handleSaveTake = async (url: string, ext: string, mime: string) => {
+    const filename = `surbench-riyaaz-${Date.now()}.${ext}`;
+    if (window.SurBenchAndroid) {
+      const resp = await fetch(url);
+      const blob = await resp.blob();
+      const b64 = await blobToBase64(blob);
+      window.SurBenchAndroid.saveBase64File(filename, mime, b64);
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 
   return (
     <div className="two-col-ruled">
@@ -255,7 +277,7 @@ export function FxRecorderView({
             gap: 10
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
             <strong style={{ fontSize: '0.88rem' }}>
               {isRecording
                 ? 'Recording live take...'
@@ -264,15 +286,32 @@ export function FxRecorderView({
                   : 'No take recorded yet'}
             </strong>
             {recordingUrl && !isRecording && (
-              <a
-                href={recordingUrl}
-                download={`riyaaz-session-${Date.now()}.webm`}
-                className="btn-primary"
-                style={{ textDecoration: 'none' }}
-              >
-                <Download size={14} />
-                <span>Download Audio</span>
-              </a>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {recordingWavUrl && (
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    onClick={() => void handleSaveTake(recordingWavUrl, 'wav', 'audio/wav')}
+                  >
+                    <Download size={14} />
+                    <span>Save WAV</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={recordingWavUrl ? 'btn-secondary' : 'btn-primary'}
+                  onClick={() =>
+                    void handleSaveTake(
+                      recordingUrl,
+                      recordingExt,
+                      recordingExt === 'm4a' ? 'audio/mp4' : 'audio/webm'
+                    )
+                  }
+                >
+                  <Download size={14} />
+                  <span>Save {recordingExt.toUpperCase()}</span>
+                </button>
+              </div>
             )}
           </div>
 

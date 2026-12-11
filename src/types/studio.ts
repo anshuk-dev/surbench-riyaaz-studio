@@ -131,3 +131,21 @@ export interface PitchReading {
   clarity: number; // 0..1
   inRaga: boolean;
 }
+
+export interface SurBenchAndroidBridge {
+  getAppInfo: () => string;
+  isOnline: () => boolean;
+  downloadAndInstallUpdate: (apkUrl: string) => void;
+  openExternalUrl: (url: string) => void;
+  setKeepScreenOn: (enabled: boolean) => void;
+  saveBase64File: (filename: string, mimeType: string, base64Data: string) => void;
+}
+
+declare global {
+  interface Window {
+    SurBenchAndroid?: SurBenchAndroidBridge;
+    __onSurBenchApkProgress?: (status: string, progress: number, message?: string) => void;
+    __onSurBenchNetworkChange?: (online: boolean) => void;
+  }
+}
+

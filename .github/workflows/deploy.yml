@@ -1,4 +1,4 @@
-name: Deploy SurBench to GitHub Pages
+name: Build & Deploy SurBench (Web, Android APK, macOS)
 
 on:
   push:
@@ -6,17 +6,20 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-and-release"
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-web:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      version_code: ${{ steps.meta.outputs.version_code }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,17 +28,110 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - id: meta
+        run: |
+          VER=$(node -e "console.log(require('./public/version.json').version)")
+          CODE=$(node -e "console.log(require('./public/version.json').versionCode)")
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "version_code=$CODE" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
 
-  deploy:
+  deploy-pages:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: build-web
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  build-android:
+    runs-on: ubuntu-latest
+    needs: build-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: android/app/src/main/assets/web
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > android/app/release.jks
+      - name: Build signed Release APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          gradle assembleRelease \
+            -PAPP_VERSION_NAME="${{ needs.build-web.outputs.version }}" \
+            -PAPP_VERSION_CODE="${{ needs.build-web.outputs.version_code }}"
+          cp app/build/outputs/apk/release/app-release.apk ../SurBench.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: SurBench.apk
+
+  build-macos:
+    runs-on: macos-latest
+    needs: build-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Build macOS App & DMG
+        run: |
+          chmod +x macos/build-macos.sh
+          bash macos/build-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: macos-dist/SurBench-macOS.dmg
+
+  publish-release:
+    runs-on: ubuntu-latest
+    needs: [build-web, deploy-pages, build-android, build-macos]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg
+          path: release-assets
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ needs.build-web.outputs.version }}"
+          NOTES=$(node -e "const v=require('./public/version.json'); console.log((v.notes||[]).map(n=>'- '+n).join('\n'))")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/SurBench.apk release-assets/SurBench-macOS.dmg --clobber
+          else
+            gh release create "$TAG" release-assets/SurBench.apk release-assets/SurBench-macOS.dmg \
+              --title "SurBench $TAG (Web, Android APK, macOS)" \
+              --notes "$NOTES"
+          fi
